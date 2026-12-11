@@ -1,48 +1,33 @@
 # MNIST Digit Predictor
 
-A full-stack AI web app that predicts handwritten digits as you draw them.
+A React and TypeScript app for drawing handwritten digits and getting predictions from a Flask API backed by a trained TensorFlow CNN.
 
-- Draw any digit (0–9) on an interactive canvas  
-- The app uses a trained Convolutional Neural Network (CNN) to recognize the digit  
-- Predictions update live as you draw, approximately every 300ms  
-- Built with **React + TypeScript** (frontend) and **Flask + TensorFlow** (backend)  
-- Model trained on the classic **MNIST** handwritten digits dataset  
+## Run locally
 
----
-
-## Features
-
-- Interactive canvas with adjustable brush size  
-- Responsive and stylized user interface  
-- Real-time digit predictions (debounced inference)  
-- Preprocessing and normalization for accurate classification  
-- REST API using JSON and base64-encoded image data  
-- Hosted version (Render backend + GitHub Pages frontend)  
-
----
-
-## Tech Stack
-
-- **Frontend**: React, TypeScript, HTML5 Canvas  
-- **Backend**: Flask, TensorFlow, NumPy, Pillow  
-- **ML Model**: CNN trained on MNIST  
-- **Image Processing**: Canvas → 28×28 grayscale image using Pillow
-
----
-
-## Run Locally (Recommended for Best Performance)
+Use Python 3.10 for the backend (matching `backend/Dockerfile`; TensorFlow is not available for the Python 3.15 environment checked here). Start from the repository root:
 
 ```bash
-# Clone the repo
-git clone https://github.com/rhuynh06/digit-predictor.git
-cd digit-predictor
-
-# Backend setup
 cd backend
-pip install flask flask-cors tensorflow pillow numpy
-python app.py  # Runs at http://localhost:5050
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py
+```
 
-# Frontend setup (in a new terminal)
-cd ../frontend
+In another terminal, start the frontend:
+
+```bash
+cd frontend
 npm install
-npm run dev  # Runs at http://localhost:5173
+npm run dev
+```
+
+The frontend runs at `http://localhost:5173` and calls the backend at `http://localhost:5050`. For frontend commands, see [frontend/README.md](frontend/README.md).
+
+## Project layout
+
+- `frontend/`: React UI and Vite configuration
+- `backend/`: Flask prediction API, MNIST training script, and saved model
+- `docs/`: configured Vite build output for the GitHub Pages site
+
+The backend expects the saved model at `backend/mnist_digit_cnn_model.keras`. The frontend build requires the drawing component and stylesheet in `frontend/src/`.

@@ -22,7 +22,6 @@ function DrawingCanvas() {
     ctx.fillStyle = "white";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.strokeStyle = "#000000";
-    ctx.lineWidth = brushSize;
     ctx.lineCap = "round";
 
     ctxRef.current = ctx;
